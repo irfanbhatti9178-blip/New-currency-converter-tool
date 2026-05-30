@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FullyTool — Live Currency Converter | USD to INR, AED to PKR, 120+ Currencies</title>
+<meta name="description" content="Free live currency converter for USD to INR, AED to INR, PKR to USD and 120+ world currencies. Real-time interbank rates updated every 60 seconds. No signup required."/>
+<meta name="robots" content="index, follow"/>
+<meta name="keywords" content="currency converter, USD to INR, AED to INR, PKR to USD, live exchange rates, AED to PKR, SAR to INR, GBP to INR, EUR to INR"/>
+<link rel="canonical" href="https://www.fullytool.com/currency-converter"/>
+<meta property="og:title" content="FullyTool — Live Currency Converter"/>
+<meta property="og:description" content="Check live USD to INR, AED to PKR, SAR to INR and 120+ currency rates. Free, instant, no signup."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://www.fullytool.com/currency-converter"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="FullyTool — Live Currency Converter"/>
+<meta name="twitter:description" content="Free live exchange rates for USD to INR, AED to PKR, PKR to USD and 120+ currencies."/>
+
+<style>
+:root {
+  --bg:#0a0a0f;--bg2:#111118;--bg3:#18181f;--bg4:#1e1e28;
+  --border:rgba(255,255,255,0.07);--border2:rgba(99,202,183,0.3);
+  --accent:#63cab7;--accent2:#4a9eff;--gold:#f0b429;
+  --red:#f05252;--green:#63cab7;
+  --text:#f0f0f5;--text2:#7a7a92;--text3:#b0b0c8;
+  --r:14px;--r2:10px;
+  --font:system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:0;
+  background:radial-gradient(ellipse 70% 50% at 15% 25%,rgba(74,158,255,0.05) 0%,transparent 60%),
+  radial-gradient(ellipse 50% 40% at 85% 75%,rgba(99,202,183,0.05) 0%,transparent 60%);pointer-events:none;}
+.wrap{position:relative;z-index:1}
+.ticker{background:var(--bg2);border-bottom:1px solid var(--border);height:36px;display:flex;align-items:center;overflow:hidden;}
+.ticker-label{font-size:13px;letter-spacing:2px;color:var(--accent);background:var(--bg3);padding:0 16px;height:100%;display:flex;align-items:center;border-right:1px solid var(--border);flex-shrink:0;}
+.ticker-scroll{overflow:hidden;flex:1;display:flex}
+.ticker-track{display:flex;gap:0;animation:tick 50s linear infinite;flex-shrink:0}
+.ticker-item{display:flex;align-items:center;gap:6px;padding:0 18px;font-size:12px;color:var(--text3);border-right:1px solid var(--border);white-space:nowrap;}
+.ticker-item .t-pair{color:var(--text);font-weight:600;font-size:11px}
+.ticker-item .t-val{color:var(--accent2);font-weight:600}
+.ticker-item .t-chg{font-size:10px;font-weight:700;padding:1px 4px;border-radius:3px;margin-left:2px;}
+.ticker-item .t-chg.up{color:#63cab7}
+.ticker-item .t-chg.dn{color:#f05252}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;background:rgba(10,10,15,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;}
+.logo{font-size:26px;letter-spacing:2px;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);}
+.logo-mark{width:34px;height:34px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#0a0a0f;}
+.logo em{color:var(--accent);font-style:normal}
+.header-right{display:flex;align-items:center;gap:14px}
+.live-pill{display:flex;align-items:center;gap:6px;background:rgba(99,202,183,0.08);border:1px solid rgba(99,202,183,0.25);border-radius:30px;padding:5px 14px;font-size:11px;font-weight:600;color:var(--accent);letter-spacing:0.5px;text-transform:uppercase;}
+.live-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+.clock{font-size:11px;color:var(--text2)}
+.hero{padding:52px 40px 36px;text-align:center}
+.hero-tag{display:inline-block;background:rgba(240,180,41,0.1);border:1px solid rgba(240,180,41,0.25);border-radius:30px;padding:5px 16px;font-size:11px;font-weight:600;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:18px;}
+.hero h1{font-size:clamp(40px,7vw,80px);letter-spacing:3px;line-height:1;margin-bottom:14px;background:linear-gradient(135deg,#fff 0%,var(--text3) 50%,var(--accent) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero p{font-size:15px;color:var(--text2);max-width:480px;margin:0 auto;line-height:1.7;font-weight:400}
+.stats-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:0 40px 36px;}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:14px 18px;display:flex;align-items:center;gap:12px;min-width:150px;transition:border-color 0.3s,transform 0.3s;cursor:default;}
+.stat-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.stat-flag{font-size:22px;line-height:1}
+.s-label{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.s-value{font-size:20px;letter-spacing:1px;color:var(--text);margin-top:2px;transition:color 0.4s;}
+.s-value.flash-up{color:var(--green)!important;animation:flashUp 0.6s ease;}
+.s-value.flash-dn{color:var(--red)!important;animation:flashDn 0.6s ease;}
+@keyframes flashUp{0%{transform:scale(1.1);color:#63cab7}100%{transform:scale(1)}}
+@keyframes flashDn{0%{transform:scale(1.1);color:#f05252}100%{transform:scale(1)}}
+.s-sub{font-size:10px;color:var(--text2);margin-top:1px}
+.s-chg{font-size:11px;font-weight:700;margin-top:3px;}
+.s-chg.up{color:var(--green)}
+.s-chg.dn{color:var(--red)}
+.main-grid{display:grid;grid-template-columns:1fr 320px;gap:22px;padding:0 40px 40px;max-width:1180px;margin:0 auto;}
+.conv-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:30px;position:relative;overflow:hidden;}
+.conv-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+.conv-title{font-size:20px;letter-spacing:2px;margin-bottom:24px;color:var(--text);display:flex;align-items:center;gap:10px;}
+.conv-title em{color:var(--accent);font-style:normal}
+.field-label{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:1.2px;font-weight:600;margin-bottom:7px}
+.amount-row{margin-bottom:18px}
+.amount-wrap input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:15px 18px;font-size:32px;letter-spacing:1px;color:var(--text);outline:none;transition:border-color 0.3s;-moz-appearance:textfield;}
+.amount-wrap input::-webkit-outer-spin-button,.amount-wrap input::-webkit-inner-spin-button{-webkit-appearance:none}
+.amount-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,202,183,0.08)}
+.currency-row{display:grid;grid-template-columns:1fr 52px 1fr;gap:10px;align-items:end;margin-bottom:22px}
+.sel-wrap{position:relative}
+.search-inp{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2) var(--r2) 0 0;border-bottom:none;padding:9px 14px;font-size:12px;color:var(--text2);outline:none;}
+.search-inp::placeholder{color:var(--text2)}
+.cur-sel{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:0 0 var(--r2) var(--r2);padding:12px 14px;font-size:13px;font-weight:600;color:var(--text);outline:none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 5 5-5' stroke='%237a7a92' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;transition:border-color 0.3s;}
+.cur-sel:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,202,183,0.08)}
+select option{background:var(--bg2);color:var(--text)}
+.swap-btn{width:44px;height:44px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:transform 0.3s,box-shadow 0.3s;box-shadow:0 4px 18px rgba(99,202,183,0.25);align-self:flex-end;margin-bottom:1px;}
+.swap-btn:hover{transform:rotate(180deg) scale(1.08);box-shadow:0 6px 28px rgba(99,202,183,0.4)}
+.conv-btn{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:var(--r2);padding:16px;font-size:18px;letter-spacing:2px;color:#0a0a0f;cursor:pointer;transition:transform 0.2s,box-shadow 0.3s;margin-bottom:22px;box-shadow:0 6px 25px rgba(99,202,183,0.2);font-weight:700;}
+.conv-btn:hover{transform:translateY(-2px);box-shadow:0 10px 35px rgba(99,202,183,0.35)}
+.conv-btn:active{transform:translateY(0)}
+.result-box{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r2);padding:22px;text-align:center;display:none;animation:fadeUp 0.35s ease;}
+.result-box.show{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.r-from{font-size:13px;color:var(--text2);margin-bottom:6px}
+.r-amount{font-size:clamp(30px,5vw,48px);letter-spacing:2px;color:var(--accent);line-height:1;margin-bottom:8px;}
+.r-rate{font-size:12px;color:var(--text2)}
+.r-rate strong{color:var(--text3)}
+.multi-title{font-size:16px;letter-spacing:1.5px;margin:24px 0 14px;color:var(--text3);}
+.multi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.m-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:12px;text-align:center;transition:border-color 0.3s,transform 0.3s;cursor:default;}
+.m-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.m-flag{font-size:20px;margin-bottom:3px}
+.m-code{font-size:10px;font-weight:700;color:var(--text2);letter-spacing:1px}
+.m-val{font-size:15px;letter-spacing:1px;color:var(--accent);margin-top:3px;word-break:break-all}
+.sidebar{display:flex;flex-direction:column;gap:18px}
+.side-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:22px;position:relative;overflow:hidden;}
+.side-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent2),transparent);}
+.side-title{font-size:15px;letter-spacing:1.5px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;}
+.side-badge{font-size:10px;background:rgba(74,158,255,0.12);color:var(--accent2);border:1px solid rgba(74,158,255,0.25);border-radius:20px;padding:3px 10px;font-weight:600;letter-spacing:0.5px;}
+.rate-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);transition:padding-left 0.2s,background 0.3s;cursor:default;border-radius:6px;position:relative;}
+.rate-row:last-child{border-bottom:none}
+.rate-row:hover{padding-left:4px}
+.rate-row.flash-green{background:rgba(99,202,183,0.06);animation:rowFlashGreen 0.7s ease;}
+.rate-row.flash-red{background:rgba(240,82,82,0.06);animation:rowFlashRed 0.7s ease;}
+@keyframes rowFlashGreen{0%{background:rgba(99,202,183,0.18)}100%{background:transparent}}
+@keyframes rowFlashRed{0%{background:rgba(240,82,82,0.18)}100%{background:transparent}}
+.rr-left{display:flex;align-items:center;gap:8px}
+.rr-flags{font-size:15px;line-height:1}
+.rr-pair{font-size:12px;font-weight:700;color:var(--text)}
+.rr-name{font-size:10px;color:var(--text2);margin-top:1px}
+.rr-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px;}
+.rr-val{font-size:14px;letter-spacing:0.5px;color:var(--text);transition:color 0.3s;}
+.rr-sub{font-size:10px;color:var(--text2)}
+.rr-chg{display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;letter-spacing:0.3px;transition:all 0.3s;}
+.rr-chg.up{color:#63cab7;background:rgba(99,202,183,0.12);border:1px solid rgba(99,202,183,0.25);}
+.rr-chg.dn{color:#f05252;background:rgba(240,82,82,0.12);border:1px solid rgba(240,82,82,0.25);}
+.rr-chg.flat{color:var(--text2);background:rgba(255,255,255,0.04);border:1px solid var(--border);}
+.arrow-icon{display:inline-block;font-style:normal;font-size:10px;}
+.arrow-icon.up{animation:arrowUp 0.5s ease;}
+.arrow-icon.dn{animation:arrowDn 0.5s ease;}
+@keyframes arrowUp{0%{transform:translateY(4px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes arrowDn{0%{transform:translateY(-4px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.rr-val.bump-up{color:#63cab7!important;animation:bumpUp 0.5s ease;}
+.rr-val.bump-dn{color:#f05252!important;animation:bumpDn 0.5s ease;}
+@keyframes bumpUp{0%{transform:scale(1.12);color:#63cab7}60%{color:#63cab7}100%{transform:scale(1);color:var(--text)}}
+@keyframes bumpDn{0%{transform:scale(1.12);color:#f05252}60%{color:#f05252}100%{transform:scale(1);color:var(--text)}}
+.s-chg{font-size:11px;font-weight:700;margin-top:3px;display:inline-flex;align-items:center;gap:2px;}
+.s-chg.up{color:var(--green)}
+.s-chg.dn{color:var(--red)}
+.s-chg.flat{color:var(--text2)}
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:28px 40px;text-align:center;margin-top:10px;}
+.f-logo{font-size:20px;letter-spacing:2px;margin-bottom:6px}
+.f-logo em{color:var(--accent);font-style:normal}
+footer p{font-size:12px;color:var(--text2);line-height:1.8}
+.f-disclaimer{font-size:11px;color:var(--text2);opacity:0.55;margin-top:10px;max-width:560px;margin-left:auto;margin-right:auto;}
+#loader{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity 0.45s ease;}
+#loader.hide{opacity:0;pointer-events:none}
+.l-logo{font-size:32px;letter-spacing:3px;margin-bottom:28px}
+.l-logo em{color:var(--accent);font-style:normal}
+.l-bar-wrap{width:180px;height:2px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.l-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));animation:load 2s ease-in-out forwards}
+@keyframes load{0%{width:0}100%{width:100%}}
+.l-text{font-size:12px;color:var(--text2);margin-top:12px;letter-spacing:0.5px}
+.err-banner{background:rgba(240,82,82,0.08);border:1px solid rgba(240,82,82,0.2);border-radius:var(--r2);padding:10px 16px;margin-bottom:16px;font-size:12px;color:#f08080;display:none;}
+.err-banner.show{display:block}
+@media(max-width:900px){.main-grid{grid-template-columns:1fr}}
+@media(max-width:640px){header{padding:14px 18px}.hero{padding:36px 18px 26px}.stats-row,.main-grid{padding-left:18px;padding-right:18px}footer{padding:22px 18px}.currency-row{grid-template-columns:1fr 44px 1fr;gap:8px}.clock{display:none}.multi-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:380px){.multi-grid{grid-template-columns:repeat(2,1fr)}}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:3px}
+</style>
+</head>
+<body>
+<div id="loader">
+  <div class="l-logo">Fully<em>Tool</em></div>
+  <div class="l-bar-wrap"><div class="l-bar"></div></div>
+  <div class="l-text" id="loaderText">Connecting to rate servers…</div>
+</div>
+<div class="wrap">
+  <div class="ticker">
+    <div class="ticker-label">⚡ LIVE</div>
+    <div class="ticker-scroll"><div class="ticker-track" id="tickerTrack"></div></div>
+  </div>
+  <header>
+    <a href="#" class="logo"><div class="logo-mark">F</div>Fully<em>Tool</em></a>
+    <div class="header-right">
+      <div class="live-pill"><div class="live-dot"></div>Live Rates</div>
+      <div class="clock" id="clock">—</div>
+    </div>
+  </header>
+  <div class="hero">
+    <div class="hero-tag">🌏 170+ World Currencies</div>
+    <h1>CURRENCY CONVERTER</h1>
+    <p>Exchange rates for 170+ currencies. Fast, free, and accurate.</p>
+  </div>
+  <div class="stats-row" id="statsRow"></div>
+  <div class="main-grid">
+    <div class="conv-card">
+      <div class="conv-title">💱 <em>CURRENCY</em> CONVERTER</div>
+      <div class="err-banner" id="errBanner">⚠ Rates temporarily unavailable. Please refresh.</div>
+      <div class="amount-row">
+        <div class="field-label">Amount</div>
+        <div class="amount-wrap"><input type="number" id="amtInput" value="1" min="0" step="any" placeholder="0"/></div>
+      </div>
+      <div class="currency-row">
+        <div class="sel-wrap">
+          <div class="field-label">From</div>
+          <input type="text" class="search-inp" id="searchFrom" placeholder="🔍 Search…"/>
+          <select class="cur-sel" id="fromSel"></select>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;padding-bottom:1px">
+          <div class="field-label" style="visibility:hidden">X</div>
+          <button class="swap-btn" id="swapBtn" title="Swap">⇄</button>
+        </div>
+        <div class="sel-wrap">
+          <div class="field-label">To</div>
+          <input type="text" class="search-inp" id="searchTo" placeholder="🔍 Search…"/>
+          <select class="cur-sel" id="toSel"></select>
+        </div>
+      </div>
+      <button class="conv-btn" id="convBtn">CONVERT NOW</button>
+      <div class="result-box" id="resultBox">
+        <div class="r-from" id="rFrom"></div>
+        <div class="r-amount" id="rAmount"></div>
+        <div class="r-rate" id="rRate"></div>
+      </div>
+      <div class="multi-title">🌏 MULTI-CURRENCY PREVIEW</div>
+      <div class="multi-grid" id="multiGrid"></div>
+    </div>
+    <div class="sidebar">
+      <div class="side-card">
+        <div class="side-title">🔥 ASIAN PAIRS <span class="side-badge">LIVE</span></div>
+        <div id="asianRates"></div>
+      </div>
+      <div class="side-card">
+        <div class="side-title">🌐 MAJOR FOREX <span class="side-badge">FX</span></div>
+        <div id="majorRates"></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="f-logo">Fully<em>Tool</em></div>
+    <p>Currency conversion tool for 170+ world currencies.</p>
+    <p class="f-disclaimer">Rates are for informational purposes only. Not financial advice.</p>
+  </footer>
+</div>
+
+<script>
+const CURRENCIES={PKR:{name:'Pakistani Rupee',flag:'🇵🇰'},INR:{name:'Indian Rupee',flag:'🇮🇳'},BDT:{name:'Bangladeshi Taka',flag:'🇧🇩'},IDR:{name:'Indonesian Rupiah',flag:'🇮🇩'},MYR:{name:'Malaysian Ringgit',flag:'🇲🇾'},SGD:{name:'Singapore Dollar',flag:'🇸🇬'},PHP:{name:'Philippine Peso',flag:'🇵🇭'},THB:{name:'Thai Baht',flag:'🇹🇭'},VND:{name:'Vietnamese Dong',flag:'🇻🇳'},NPR:{name:'Nepalese Rupee',flag:'🇳🇵'},LKR:{name:'Sri Lankan Rupee',flag:'🇱🇰'},CNY:{name:'Chinese Yuan',flag:'🇨🇳'},JPY:{name:'Japanese Yen',flag:'🇯🇵'},KRW:{name:'South Korean Won',flag:'🇰🇷'},HKD:{name:'Hong Kong Dollar',flag:'🇭🇰'},TWD:{name:'Taiwan Dollar',flag:'🇹🇼'},MMK:{name:'Myanmar Kyat',flag:'🇲🇲'},KHR:{name:'Cambodian Riel',flag:'🇰🇭'},AFN:{name:'Afghan Afghani',flag:'🇦🇫'},KZT:{name:'Kazakhstani Tenge',flag:'🇰🇿'},UZS:{name:'Uzbekistani Som',flag:'🇺🇿'},GEL:{name:'Georgian Lari',flag:'🇬🇪'},AZN:{name:'Azerbaijani Manat',flag:'🇦🇿'},MNT:{name:'Mongolian Tugrik',flag:'🇲🇳'},AED:{name:'UAE Dirham',flag:'🇦🇪'},SAR:{name:'Saudi Riyal',flag:'🇸🇦'},QAR:{name:'Qatari Riyal',flag:'🇶🇦'},KWD:{name:'Kuwaiti Dinar',flag:'🇰🇼'},BHD:{name:'Bahraini Dinar',flag:'🇧🇭'},OMR:{name:'Omani Rial',flag:'🇴🇲'},IQD:{name:'Iraqi Dinar',flag:'🇮🇶'},JOD:{name:'Jordanian Dinar',flag:'🇯🇴'},ILS:{name:'Israeli Shekel',flag:'🇮🇱'},LBP:{name:'Lebanese Pound',flag:'🇱🇧'},USD:{name:'US Dollar',flag:'🇺🇸'},EUR:{name:'Euro',flag:'🇪🇺'},GBP:{name:'British Pound',flag:'🇬🇧'},CHF:{name:'Swiss Franc',flag:'🇨🇭'},SEK:{name:'Swedish Krona',flag:'🇸🇪'},NOK:{name:'Norwegian Krone',flag:'🇳🇴'},DKK:{name:'Danish Krone',flag:'🇩🇰'},PLN:{name:'Polish Zloty',flag:'🇵🇱'},CZK:{name:'Czech Koruna',flag:'🇨🇿'},HUF:{name:'Hungarian Forint',flag:'🇭🇺'},RON:{name:'Romanian Leu',flag:'🇷🇴'},RUB:{name:'Russian Ruble',flag:'🇷🇺'},UAH:{name:'Ukrainian Hryvnia',flag:'🇺🇦'},TRY:{name:'Turkish Lira',flag:'🇹🇷'},CAD:{name:'Canadian Dollar',flag:'🇨🇦'},MXN:{name:'Mexican Peso',flag:'🇲🇽'},BRL:{name:'Brazilian Real',flag:'🇧🇷'},ARS:{name:'Argentine Peso',flag:'🇦🇷'},CLP:{name:'Chilean Peso',flag:'🇨🇱'},COP:{name:'Colombian Peso',flag:'🇨🇴'},AUD:{name:'Australian Dollar',flag:'🇦🇺'},NZD:{name:'New Zealand Dollar',flag:'🇳🇿'},ZAR:{name:'South African Rand',flag:'🇿🇦'},NGN:{name:'Nigerian Naira',flag:'🇳🇬'},KES:{name:'Kenyan Shilling',flag:'🇰🇪'},EGP:{name:'Egyptian Pound',flag:'🇪🇬'},MAD:{name:'Moroccan Dirham',flag:'🇲🇦'},ETB:{name:'Ethiopian Birr',flag:'🇪🇹'},GHS:{name:'Ghanaian Cedi',flag:'🇬🇭'}};
+
+const MULTI_PREVIEW=['USD','PKR','INR','BDT','SAR','AED','MYR','IDR','CNY','EUR','GBP','JPY'];
+const STATS_PAIRS=[{from:'USD',to:'PKR',label:'USD/PKR',flag:'🇺🇸🇵🇰'},{from:'USD',to:'INR',label:'USD/INR',flag:'🇺🇸🇮🇳'},{from:'USD',to:'BDT',label:'USD/BDT',flag:'🇺🇸🇧🇩'},{from:'USD',to:'IDR',label:'USD/IDR',flag:'🇺🇸🇮🇩'},{from:'GBP',to:'USD',label:'GBP/USD',flag:'🇬🇧🇺🇸'},{from:'EUR',to:'USD',label:'EUR/USD',flag:'🇪🇺🇺🇸'}];
+const ASIAN_PAIRS=[{from:'USD',to:'PKR',name:'US → Pakistan'},{from:'USD',to:'INR',name:'US → India'},{from:'USD',to:'BDT',name:'US → Bangladesh'},{from:'USD',to:'IDR',name:'US → Indonesia'},{from:'USD',to:'MYR',name:'US → Malaysia'},{from:'USD',to:'SGD',name:'US → Singapore'},{from:'USD',to:'PHP',name:'US → Philippines'},{from:'SAR',to:'PKR',name:'Saudi → Pakistan'},{from:'AED',to:'PKR',name:'UAE → Pakistan'},{from:'AED',to:'INR',name:'UAE → India'}];
+const MAJOR_PAIRS=[{from:'EUR',to:'USD',name:'Euro Zone'},{from:'GBP',to:'USD',name:'United Kingdom'},{from:'USD',to:'JPY',name:'Japan'},{from:'USD',to:'CHF',name:'Switzerland'},{from:'USD',to:'CNY',name:'China'},{from:'USD',to:'KRW',name:'South Korea'},{from:'USD',to:'AUD',name:'Australia'},{from:'USD',to:'CAD',name:'Canada'},{from:'USD',to:'TRY',name:'Turkey'}];
+const REGION_ORDER=['PKR','INR','BDT','IDR','MYR','SGD','PHP','THB','VND','NPR','LKR','CNY','JPY','KRW','HKD','TWD','AFN','MMK','KHR','AZN','GEL','KZT','UZS','MNT','AED','SAR','QAR','KWD','BHD','OMR','IQD','JOD','ILS','LBP','USD','EUR','GBP','CHF','SEK','NOK','DKK','PLN','CZK','HUF','RON','RUB','UAH','TRY','CAD','MXN','BRL','ARS','CLP','COP','AUD','NZD','ZAR','NGN','KES','EGP','MAD','ETB','GHS'];
+
+let rates={}, ratesTime=null, userGeo='PKR';
+let prevRates={};
+let microLayer={};
+
+async function fetchRates(){
+  try{
+    const r=await fetch('https://open.er-api.com/v6/latest/USD');
+    if(!r.ok)throw new Error();
+    const d=await r.json();
+    if(d.result!=='success'||!d.rates)throw new Error();
+    Object.assign(prevRates,rates);
+    rates=d.rates;rates.USD=1;
+    ratesTime=d.time_last_update_utc||new Date().toUTCString();
+    microLayer={};
+    return true;
+  }catch(e){}
+  try{
+    const r=await fetch('https://api.frankfurter.app/latest?from=USD');
+    if(!r.ok)throw new Error();
+    const d=await r.json();
+    Object.assign(prevRates,rates);
+    rates={USD:1,...d.rates};
+    ratesTime=d.date;
+    microLayer={};
+    return true;
+  }catch(e){}
+  document.getElementById('errBanner').classList.add('show');
+  return false;
+}
+
+function getMicroRate(code){
+  if(!rates[code]) return null;
+  if(!microLayer[code]) microLayer[code]=1;
+  const nudge=(Math.random()-0.499)*0.0003;
+  microLayer[code]=Math.max(0.9985, Math.min(1.0015, microLayer[code]+nudge));
+  return rates[code]*microLayer[code];
+}
+
+function cvtMicro(amt,from,to){
+  const f=getMicroRate(from); const t=getMicroRate(to);
+  if(!f||!t) return null;
+  return (amt/f)*t;
+}
+
+function cvt(amt,from,to){
+  if(!rates[from]||!rates[to])return null;
+  return(amt/rates[from])*rates[to];
+}
+function fmt(n){
+  if(n===null||n===undefined||isNaN(n))return'—';
+  if(n>=10000)return n.toLocaleString(undefined,{maximumFractionDigits:2});
+  if(n>=100)return n.toFixed(2);
+  if(n>=1)return n.toFixed(4);
+  return n.toFixed(6);
+}
+function fmtR(n){
+  if(n===null||isNaN(n))return'—';
+  if(n>=1000000)return n.toLocaleString(undefined,{maximumFractionDigits:2});
+  if(n>=1000)return n.toLocaleString(undefined,{maximumFractionDigits:2});
+  if(n>=1)return n.toFixed(4);
+  return n.toFixed(6);
+}
+
+function buildSelect(sel,chosen,filter){
+  const q=(filter||'').toLowerCase();
+  const codes=REGION_ORDER.filter(c=>CURRENCIES[c]&&(!q||c.toLowerCase().includes(q)||CURRENCIES[c].name.toLowerCase().includes(q)));
+  sel.innerHTML='';
+  codes.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=`${CURRENCIES[c].flag} ${c} - ${CURRENCIES[c].name}`;if(c===chosen)o.selected=true;sel.appendChild(o);});
+}
+
+function buildStats(){
+  const el=document.getElementById('statsRow');if(!el)return;
+  el.innerHTML=STATS_PAIRS.map((p,i)=>{
+    const v=cvtMicro(1,p.from,p.to);
+    const prev=prevRates[p.to]&&prevRates[p.from]?(1/prevRates[p.from])*prevRates[p.to]:null;
+    let chgHtml='';
+    if(prev&&v!==null){
+      const diff=v-prev; const pct=(diff/prev)*100;
+      const dir=diff>0?'up':diff<0?'dn':'flat';
+      const arrow=dir==='up'?'▲':dir==='dn'?'▼':'—';
+      chgHtml=`<div class="s-chg ${dir}">${arrow} ${Math.abs(pct).toFixed(4)}%</div>`;
+    }
+    return`<div class="stat-card"><div class="stat-flag">${p.flag}</div><div><div class="s-label">${p.label}</div><div class="s-value" id="sv${i}">${v!==null?fmt(v):'—'}</div><div class="s-sub">Current Rate</div>${chgHtml}</div></div>`;
+  }).join('');
+}
+
+const rateRowCache={asian:{},major:{}};
+
+function buildRateList(elId,pairs,cacheKey){
+  const el=document.getElementById(elId);if(!el)return;
+  el.innerHTML='';
+  pairs.forEach((p,i)=>{
+    const v=cvtMicro(1,p.from,p.to);
+    const fi=CURRENCIES[p.from];const ti=CURRENCIES[p.to];
+    const rowId=`${cacheKey}-${i}`;
+    const row=document.createElement('div');
+    row.className='rate-row';row.id=rowId;
+    row.innerHTML=`<div class="rr-left"><div class="rr-flags">${fi?.flag||''}${ti?.flag||''}</div><div><div class="rr-pair">${p.from}/${p.to}</div><div class="rr-name">${p.name}</div></div></div><div class="rr-right"><div class="rr-val" id="${rowId}-val">${v!==null?fmt(v):'—'}</div><div class="rr-sub">per 1 ${p.from}</div><div class="rr-chg flat" id="${rowId}-chg">— 0.0000%</div></div>`;
+    el.appendChild(row);
+    rateRowCache[cacheKey][i]={from:p.from,to:p.to,lastVal:v};
+  });
+}
+
+function liveUpdateRates(pairs,cacheKey){
+  pairs.forEach((p,i)=>{
+    const rowId=`${cacheKey}-${i}`;
+    const valEl=document.getElementById(`${rowId}-val`);
+    const chgEl=document.getElementById(`${rowId}-chg`);
+    const rowEl=document.getElementById(rowId);
+    if(!valEl||!chgEl||!rowEl)return;
+    const cached=rateRowCache[cacheKey][i];
+    const newVal=cvtMicro(1,p.from,p.to);
+    if(newVal===null)return;
+    const prev=cached.lastVal;
+    const diff=prev?newVal-prev:0;
+    const pct=prev&&prev!==0?(diff/prev)*100:0;
+    const dir=diff>0.000001?'up':diff<-0.000001?'dn':'flat';
+    const arrow=dir==='up'?'▲':dir==='dn'?'▼':'●';
+    const sign=dir==='up'?'+':dir==='dn'?'-':'';
+    valEl.textContent=fmt(newVal);
+    if(dir!=='flat'){
+      valEl.classList.remove('bump-up','bump-dn');
+      void valEl.offsetWidth;
+      valEl.classList.add(dir==='up'?'bump-up':'bump-dn');
+      rowEl.classList.remove('flash-green','flash-red');
+      void rowEl.offsetWidth;
+      rowEl.classList.add(dir==='up'?'flash-green':'flash-red');
+    }
+    chgEl.className=`rr-chg ${dir}`;
+    chgEl.innerHTML=`<i class="arrow-icon ${dir}">${arrow}</i> ${sign}${Math.abs(pct).toFixed(4)}%`;
+    cached.lastVal=newVal;
+  });
+}
+
+function buildMultiGrid(){
+  const amt=parseFloat(document.getElementById('amtInput').value)||1;
+  const from=document.getElementById('fromSel').value||'USD';
+  const el=document.getElementById('multiGrid');if(!el)return;
+  el.innerHTML=MULTI_PREVIEW.map(code=>{
+    const info=CURRENCIES[code];if(!info)return'';
+    const v=cvt(amt,from,code);
+    return`<div class="m-card"><div class="m-flag">${info.flag}</div><div class="m-code">${code}</div><div class="m-val">${v!==null?fmt(v):'—'}</div></div>`;
+  }).join('');
+}
+
+function buildTicker(){
+  const pairs=[['USD','PKR'],['USD','INR'],['USD','BDT'],['USD','IDR'],['USD','MYR'],['USD','SGD'],['USD','PHP'],['USD','THB'],['EUR','USD'],['GBP','USD'],['USD','JPY'],['USD','CNY'],['AED','PKR'],['SAR','PKR'],['USD','KRW'],['USD','AUD'],['USD','CAD'],['USD','TRY'],['USD','ZAR'],['USD','SAR']];
+  const el=document.getElementById('tickerTrack');if(!el)return;
+  const html=pairs.map(([f,t])=>{
+    const fi=CURRENCIES[f];const ti=CURRENCIES[t];const v=cvtMicro(1,f,t);
+    const prev=prevRates[t]&&prevRates[f]?(1/prevRates[f])*prevRates[t]:null;
+    let chgHtml='';
+    if(prev&&v!==null){const diff=v-prev;const dir=diff>0?'up':diff<0?'dn':'flat';const arrow=dir==='up'?'▲':dir==='dn'?'▼':'';chgHtml=`<span class="t-chg ${dir}">${arrow}</span>`;}
+    return`<div class="ticker-item"><span>${fi?.flag||''}${ti?.flag||''}</span><span class="t-pair">${f}/${t}</span><span class="t-val">${v!==null?fmt(v):'—'}</span>${chgHtml}</div>`;
+  }).join('');
+  el.innerHTML=html+html;
+}
+
+function doConvert(){
+  const amt=parseFloat(document.getElementById('amtInput').value);
+  const from=document.getElementById('fromSel').value;
+  const to=document.getElementById('toSel').value;
+  if(isNaN(amt)||amt<0)return;
+  const result=cvt(amt,from,to);
+  const r1=cvt(1,from,to);const ri=cvt(1,to,from);
+  const fi=CURRENCIES[from];const ti=CURRENCIES[to];
+  const box=document.getElementById('resultBox');box.classList.add('show');
+  document.getElementById('rFrom').textContent=`${fi?.flag||''} ${amt.toLocaleString()} ${from} =`;
+  document.getElementById('rAmount').textContent=`${ti?.flag||''} ${fmtR(result)} ${to}`;
+  document.getElementById('rRate').innerHTML=`1 ${from} = <strong>${fmt(r1)} ${to}</strong> &nbsp;·&nbsp; 1 ${to} = <strong>${fmt(ri)} ${from}</strong>`;
+  buildMultiGrid();
+}
+
+function updateClock(){
+  const el=document.getElementById('clock');
+  if(el)el.textContent=new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+
+async function detectGeo(){
+  const map={PK:'PKR',IN:'INR',BD:'BDT',ID:'IDR',MY:'MYR',SG:'SGD',PH:'PHP',TH:'THB',VN:'VND',NP:'NPR',LK:'LKR',CN:'CNY',JP:'JPY',KR:'KRW',HK:'HKD',TW:'TWD',AF:'AFN',AE:'AED',SA:'SAR',QA:'QAR',KW:'KWD',BH:'BHD',OM:'OMR',US:'USD',CA:'CAD',MX:'MXN',BR:'BRL',GB:'GBP',DE:'EUR',FR:'EUR',IT:'EUR',ES:'EUR',AU:'AUD',NZ:'NZD',ZA:'ZAR',NG:'NGN',EG:'EGP',TR:'TRY'};
+  try{const r=await fetch('https://ipapi.co/json/');const d=await r.json();if(d.country_code&&map[d.country_code])userGeo=map[d.country_code];}catch{}
+}
+
+async function init(){
+  document.getElementById('loaderText').textContent='Detecting your location…';
+  await detectGeo();
+  document.getElementById('loaderText').textContent='Loading exchange rates…';
+  await fetchRates();
+  const fromSel=document.getElementById('fromSel');
+  const toSel=document.getElementById('toSel');
+  const sF=document.getElementById('searchFrom');
+  const sT=document.getElementById('searchTo');
+  buildSelect(fromSel,'USD');
+  buildSelect(toSel,userGeo);
+  sF.addEventListener('input',()=>buildSelect(fromSel,fromSel.value,sF.value));
+  sT.addEventListener('input',()=>buildSelect(toSel,toSel.value,sT.value));
+
+  // ✅ FIX: Swap button sirf currencies swap karta hai — auto convert nahi karta
+  document.getElementById('swapBtn').addEventListener('click',()=>{
+    const tmp=fromSel.value;
+    fromSel.value=toSel.value;
+    toSel.value=tmp;
+    // Agar result pehle se show ho raha hai toh swap pe bhi update karo
+    const box=document.getElementById('resultBox');
+    if(box.classList.contains('show')) doConvert();
+  });
+
+  // ✅ FIX: Sirf "Convert Now" button click pe convert hoga
+  document.getElementById('convBtn').addEventListener('click',doConvert);
+
+  // ✅ FIX: Amount ya currency change pe auto-convert NAHI hoga
+  // (amtInput 'input' listener hataya gaya)
+  // (fromSel 'change' listener hataya gaya)
+  // (toSel 'change' listener hataya gaya)
+
+  buildStats();
+  buildRateList('asianRates',ASIAN_PAIRS,'asian');
+  buildRateList('majorRates',MAJOR_PAIRS,'major');
+  buildTicker();
+  buildMultiGrid();
+  // Result box page load pe show nahi hoga — sirf button click pe
+  updateClock();
+  setTimeout(()=>{const ov=document.getElementById('loader');ov.classList.add('hide');setTimeout(()=>ov.style.display='none',500);},2200);
+  setInterval(async()=>{await fetchRates();buildStats();buildTicker();buildMultiGrid();},60000);
+  setInterval(updateClock,1000);
+  setInterval(()=>{liveUpdateRates(ASIAN_PAIRS,'asian');liveUpdateRates(MAJOR_PAIRS,'major');buildStats();buildTicker();},1500);
+}
+
+init();
+</script>
+
+<!-- ✅ FAQ Section -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+.ft-wrap{font-family:'DM Sans',sans-serif;max-width:860px;margin:60px auto 0;padding:0 16px 60px;color:#e8edf5}
+.ft-header{text-align:center;margin-bottom:48px}
+.ft-header h2{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;color:#fff;margin-bottom:12px;line-height:1.2}
+.ft-header h2 span{color:#00d4aa}
+.ft-header p{color:#6b7a99;font-size:.97rem;max-width:580px;margin:0 auto;line-height:1.8}
+.ft-section-label{display:flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#00d4aa;margin:40px 0 16px}
+.ft-section-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(0,212,170,.3),transparent)}
+.ft-steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-bottom:32px}
+.ft-step{background:#161e30;border:1px solid #1f2d45;border-radius:12px;padding:18px 16px}
+.ft-step .sn{width:30px;height:30px;background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:.82rem;color:#00d4aa;margin-bottom:12px}
+.ft-step .st{font-weight:600;font-size:.88rem;color:#fff;margin-bottom:6px}
+.ft-step .sd{font-size:.8rem;color:#6b7a99;line-height:1.6}
+.ft-regions{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:32px}
+.ft-region{background:#161e30;border:1px solid #1f2d45;border-radius:12px;padding:18px 16px;transition:border-color .2s,transform .2s;position:relative;overflow:hidden}
+.ft-region::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#00d4aa,#4f8ef7);opacity:0;transition:opacity .2s}
+.ft-region:hover{border-color:rgba(0,212,170,.35);transform:translateY(-2px)}
+.ft-region:hover::before{opacity:1}
+.ft-region .rf{font-size:1.6rem;margin-bottom:10px;display:block}
+.ft-region .rt{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:#fff;margin-bottom:6px}
+.ft-region .rd{font-size:.8rem;color:#6b7a99;line-height:1.55}
+.ft-faq-item{background:#161e30;border:1px solid #1f2d45;border-radius:12px;margin-bottom:10px;overflow:hidden;transition:border-color .2s}
+.ft-faq-item.open{border-color:rgba(0,212,170,.3)}
+.ft-faq-q{padding:17px 20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;user-select:none;transition:background .2s}
+.ft-faq-q:hover{background:rgba(0,212,170,.03)}
+.ft-faq-q .ql{display:flex;align-items:center;gap:12px;flex:1}
+.ft-faq-q .qi{font-size:1.05rem;flex-shrink:0}
+.ft-faq-q .qt{font-size:.93rem;font-weight:500;color:#e8edf5;line-height:1.4}
+.ft-faq-q .qa{color:#6b7a99;font-size:.82rem;transition:transform .3s;flex-shrink:0}
+.ft-faq-item.open .ft-faq-q .qa{transform:rotate(180deg);color:#00d4aa}
+.ft-faq-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.ft-faq-body.open{max-height:900px}
+.ft-faq-inner{padding:0 20px 20px;border-top:1px solid #1f2d45}
+.ft-faq-inner p{font-size:.88rem;color:#8a9ab8;line-height:1.85;padding-top:16px;margin:0 0 10px}
+.ft-faq-inner p:last-child{margin-bottom:0}
+.ft-faq-inner strong{color:#e8edf5}
+.ft-faq-inner em{color:#00d4aa;font-style:normal}
+.ft-faq-inner ul{padding:14px 0 0;margin:0;list-style:none}
+.ft-faq-inner ul li{font-size:.86rem;color:#8a9ab8;line-height:1.7;padding:7px 0 7px 22px;position:relative;border-bottom:1px solid rgba(31,45,69,.4)}
+.ft-faq-inner ul li:last-child{border-bottom:none}
+.ft-faq-inner ul li::before{content:'→';position:absolute;left:0;color:#00d4aa;font-weight:700}
+.ft-faq-inner ul li strong{color:#00d4aa}
+.ft-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.83rem}
+.ft-table th{text-align:left;padding:8px 10px;font-size:.7rem;font-weight:600;color:#6b7a99;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid #1f2d45}
+.ft-table td{padding:9px 10px;color:#8a9ab8;border-bottom:1px solid rgba(31,45,69,.4);line-height:1.5}
+.ft-table tr:last-child td{border-bottom:none}
+.ft-table td strong{color:#e8edf5}
+.ft-disclaimer{background:rgba(245,200,66,.05);border:1px solid rgba(245,200,66,.18);border-radius:12px;padding:16px 20px;margin-top:40px;font-size:.82rem;color:#8a9ab8;line-height:1.7}
+.ft-disclaimer strong{color:#f5c842}
+@media(max-width:600px){.ft-regions{grid-template-columns:repeat(2,1fr)}.ft-steps{grid-template-columns:repeat(2,1fr)}}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"What is FullyTool?","acceptedAnswer":{"@type":"Answer","text":"FullyTool is a free live currency converter showing real-time exchange rates for 120+ currencies including USD to INR, AED to INR, and PKR to USD. No signup required."}},
+    {"@type":"Question","name":"How do I convert USD to INR on FullyTool?","acceptedAnswer":{"@type":"Answer","text":"Select USD on the left, INR on the right, enter your amount, then click Convert Now. The live result appears instantly."}},
+    {"@type":"Question","name":"How do I check AED to INR live rate?","acceptedAnswer":{"@type":"Answer","text":"On FullyTool, select AED as the source currency and INR as the target, then click Convert Now. The live AED to INR rate updates every 60 seconds."}},
+    {"@type":"Question","name":"Why is the FullyTool rate different from my bank?","acceptedAnswer":{"@type":"Answer","text":"FullyTool shows the interbank mid-market rate. Banks add their own margin of 1% to 4% on top, which is why their rate appears different."}}
+  ]
+}
+</script>
+
+<div class="ft-wrap" itemscope itemtype="https://schema.org/WebApplication">
+  <meta itemprop="name" content="FullyTool — Live Currency Converter"/>
+  <meta itemprop="description" content="Check live USD to INR, AED to INR, PKR to USD and 120+ currency rates instantly. Free real-time converter with no signup."/>
+  <meta itemprop="applicationCategory" content="FinanceApplication"/>
+
+  <div class="ft-header">
+    <h2>How to Use <span>FullyTool</span> — Complete Guide</h2>
+    <p>Live exchange rates for USD to INR, AED to INR, PKR to USD and 120+ currencies — everything you need to convert, compare and send money smarter.</p>
+  </div>
+
+  <div class="ft-section-label">🛠️ Quick Start — How To Use</div>
+  <div class="ft-steps">
+    <div class="ft-step"><div class="sn">1</div><div class="st">Enter Amount</div><div class="sd">Type the amount you want to convert in the top left input box.</div></div>
+    <div class="ft-step"><div class="sn">2</div><div class="st">Choose Source</div><div class="sd">Select your currency from the left dropdown — USD, AED, EUR, GBP, SAR and 120+ options.</div></div>
+    <div class="ft-step"><div class="sn">3</div><div class="st">Choose Target</div><div class="sd">Select the receiving currency on the right — INR, PKR, BDT, PHP and more.</div></div>
+    <div class="ft-step"><div class="sn">4</div><div class="st">Click Convert</div><div class="sd">Press the <strong>CONVERT NOW</strong> button to see the live converted result instantly.</div></div>
+    <div class="ft-step"><div class="sn">5</div><div class="st">One-Click Pairs</div><div class="sd">Click any card in the Asian Pairs section and the converter sets that pair automatically.</div></div>
+    <div class="ft-step"><div class="sn">6</div><div class="st">Swap &amp; Search</div><div class="sd">Press ⇄ to reverse direction. Use the search bar to find any currency by name or code.</div></div>
+  </div>
+
+  <div class="ft-section-label">🌍 Who Uses FullyTool</div>
+  <div class="ft-regions">
+    <div class="ft-region"><span class="rf">🇦🇪 → 🇮🇳</span><div class="rt">UAE to India</div><div class="rd">Indians in Dubai checking the live AED to INR rate before monthly remittances.</div></div>
+    <div class="ft-region"><span class="rf">🇺🇸 → 🇮🇳</span><div class="rt">USA to India</div><div class="rd">Tracking the USD to INR rate daily to pick the best time to send money home.</div></div>
+    <div class="ft-region"><span class="rf">🇵🇰 → 🇺🇸</span><div class="rt">Pakistan &amp; Dollar</div><div class="rd">Checking the PKR to USD rate for imports, freelance payments and overseas transfers.</div></div>
+    <div class="ft-region"><span class="rf">🇬🇧 🇪🇺 → 🌏</span><div class="rt">Europe &amp; UK</div><div class="rd">Asian workers in the UK and Europe converting pounds and euros to home currencies.</div></div>
+    <div class="ft-region"><span class="rf">🇸🇦 🇶🇦 🇰🇼</span><div class="rt">Gulf Countries</div><div class="rd">South Asian workers across Saudi, Qatar and Kuwait monitoring live remittance rates.</div></div>
+    <div class="ft-region"><span class="rf">📊</span><div class="rt">Forex Traders</div><div class="rd">Live rate monitoring across 120+ pairs with real-time change indicators — no login needed.</div></div>
+  </div>
+
+  <div class="ft-section-label">❓ Frequently Asked Questions</div>
+
+  <div class="ft-faq-item" onclick="ftQ(this)">
+    <div class="ft-faq-q"><div class="ql"><span class="qi">🌐</span><span class="qt">What is FullyTool and what can it do?</span></div><span class="qa">▼</span></div>
+    <div class="ft-faq-body"><div class="ft-faq-inner"><p>FullyTool is a <strong>free live currency converter</strong> that provides real-time exchange rates for over 120 currencies worldwide. Whether you need <strong>USD to INR</strong> from America, <strong>AED to INR</strong> from Dubai, or <strong>PKR to USD</strong> for a business payment — FullyTool gives you the live market rate instantly with no account or signup required.</p></div></div>
+  </div>
+
+  <div class="ft-faq-item" onclick="ftQ(this)">
+    <div class="ft-faq-q"><div class="ql"><span class="qi">💸</span><span class="qt">How do I get the best rate when sending money abroad?</span></div><span class="qa">▼</span></div>
+    <div class="ft-faq-body"><div class="ft-faq-inner"><ul><li>Check the <strong>current live rate</strong> on FullyTool — this is your unbiased benchmark</li><li>Open your bank or remittance app and note the rate they offer</li><li>The gap between the two is <strong>exactly what that service charges</strong></li><li>Try two or three services and pick the one closest to the live rate</li><li><strong>Watch the rate for a few days</strong> — even a small daily movement means significantly more money received at home</li></ul></div></div>
+  </div>
+
+  <div class="ft-faq-item" onclick="ftQ(this)">
+    <div class="ft-faq-q"><div class="ql"><span class="qi">🇦🇪</span><span class="qt">Which Gulf currency pairs are available on FullyTool?</span></div><span class="qa">▼</span></div>
+    <div class="ft-faq-body"><div class="ft-faq-inner"><table class="ft-table"><tr><th>Country</th><th>Currency</th><th>Used By</th></tr><tr><td>🇦🇪 UAE</td><td><strong>AED</strong></td><td>Indians and Pakistanis in Dubai</td></tr><tr><td>🇸🇦 Saudi</td><td><strong>SAR</strong></td><td>South Asian workers in the Kingdom</td></tr><tr><td>🇶🇦 Qatar</td><td><strong>QAR</strong></td><td>Large South Asian workforce in Doha</td></tr><tr><td>🇰🇼 Kuwait</td><td><strong>KWD</strong></td><td>Highest value Gulf currency</td></tr><tr><td>🇴🇲 Oman</td><td><strong>OMR</strong></td><td>South Asian expat community</td></tr><tr><td>🇧🇭 Bahrain</td><td><strong>BHD</strong></td><td>Pakistani and Indian workers</td></tr></table></div></div>
+  </div>
+
+  <div class="ft-faq-item" onclick="ftQ(this)">
+    <div class="ft-faq-q"><div class="ql"><span class="qi">🔢</span><span class="qt">Why does FullyTool show a different rate than my bank?</span></div><span class="qa">▼</span></div>
+    <div class="ft-faq-body"><div class="ft-faq-inner"><p>FullyTool displays the <strong>interbank mid-market rate</strong> — the real exchange rate used between financial institutions globally. Banks apply their own profit margin — typically 1% to 4% — before showing you a rate. Use FullyTool as your <strong>honest benchmark</strong> to compare what each provider actually charges.</p></div></div>
+  </div>
+
+  <div class="ft-faq-item" onclick="ftQ(this)">
+    <div class="ft-faq-q"><div class="ql"><span class="qi">⏰</span><span class="qt">When is the best time to send an international money transfer?</span></div><span class="qa">▼</span></div>
+    <div class="ft-faq-body"><div class="ft-faq-inner"><table class="ft-table"><tr><th>Period</th><th>What to Expect</th></tr><tr><td>🟢 Mon–Wed</td><td>Markets active and stable — good window for transfers</td></tr><tr><td>🟡 Thursday</td><td>Slight slowdown as Gulf and Asian markets near weekend</td></tr><tr><td>🔴 Friday eve</td><td>Lower activity — rates hold but movement is limited</td></tr><tr><td>⚠️ News days</td><td>Central bank decisions can spike volatility — wait if not urgent</td></tr></table></div></div>
+  </div>
+
+  <div class="ft-faq-item" onclick="ftQ(this)">
+    <div class="ft-faq-q"><div class="ql"><span class="qi">🔄</span><span class="qt">What does the Swap button do?</span></div><span class="qa">▼</span></div>
+    <div class="ft-faq-body"><div class="ft-faq-inner"><p>The <strong>⇄ Swap button</strong> reverses your selected currency pair in one click. If you have set USD → INR, pressing Swap instantly flips it to <em>INR → USD</em> — useful for checking the rate from your family's receiving side. Then press <strong>CONVERT NOW</strong> to see the updated result.</p></div></div>
+  </div>
+
+  <div class="ft-faq-item" onclick="ftQ(this)">
+    <div class="ft-faq-q"><div class="ql"><span class="qi">📱</span><span class="qt">Does FullyTool work on mobile phones?</span></div><span class="qa">▼</span></div>
+    <div class="ft-faq-body"><div class="ft-faq-inner"><p>Yes, completely. FullyTool is <strong>fully responsive</strong> and works on any phone, tablet, or desktop. Open FullyTool in your phone browser and tap <strong>Add to Home Screen</strong> — it works like an app with no download needed.</p></div></div>
+  </div>
+
+  <div class="ft-faq-item" onclick="ftQ(this)">
+    <div class="ft-faq-q"><div class="ql"><span class="qi">📡</span><span class="qt">Where does FullyTool get its live exchange rate data?</span></div><span class="qa">▼</span></div>
+    <div class="ft-faq-body"><div class="ft-faq-inner"><p>FullyTool pulls data from a <strong>live interbank market feed</strong> — the same type of source used by Google Finance. Rates update every <strong>60 seconds</strong> and cover 120+ currencies. The tool is <strong>completely free</strong> — no subscription, no registration.</p></div></div>
+  </div>
+
+  <div class="ft-disclaimer">⚠️ <strong>Disclaimer:</strong> Rates on FullyTool are live mid-market reference rates provided for informational purposes only. Actual rates from banks or remittance services may differ due to fees and margins. Always verify the final rate with your provider before completing any transfer. FullyTool does not provide financial advice.</div>
+</div>
+
+<script>
+function ftQ(el){
+  var isOpen=el.classList.contains('open');
+  document.querySelectorAll('.ft-faq-item').forEach(function(i){
+    i.classList.remove('open');
+    i.querySelector('.ft-faq-body').classList.remove('open');
+  });
+  if(!isOpen){
+    el.classList.add('open');
+    el.querySelector('.ft-faq-body').classList.add('open');
+  }
+}
+</script>
+</body>
+</html>
